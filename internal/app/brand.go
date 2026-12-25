@@ -33,7 +33,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/pieces", Label: "Pieces", Icon: "layers", Min: "viewer"}, {Href: "/app/briefs", Label: "Briefs", Icon: "list", Min: "viewer"}, {Href: "/app/looks", Label: "Looks", Icon: "play", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"pieces": "pieces"},
+	Metrics: map[string]string{"pieces": "pieces"},
+	Post: platform.Post{Title: "Start with the last slide", Summary: "A report gets shorter when you write the end first.",
+		Body: "People often collect material until the time is used up and then ask what it means. The result is long, and the reader has to do the last step alone.\n\nTurn it round. Write the one sentence that your reader should repeat to somebody else. Then look for the figures that support it, and for the one that speaks against it. Show both.\n\nIn Trestle each figure keeps its source. If you cannot say where a number comes from, leave it out. Nobody misses it, and nobody can take the rest apart because of it."},
 	About:     []string{"Research is only finished when somebody else can use it. Trestle starts with the result: a page to read, slides to show or a table to work with.", "Every result keeps its sources, so that the next person can check it."},
 	DocsIntro: "Order reports, decks and tables from your own apps and collect the finished result.",
 }
