@@ -428,7 +428,7 @@ func (t Table) CSV() []byte {
 	put := func(r []string) {
 		out := make([]string, len(r))
 		for i, c := range r {
-			if _, err := strconv.ParseFloat(c, 64); err != nil && c != "" && strings.ContainsRune("=+-@\t", rune(c[0])) {
+			if _, err := strconv.ParseFloat(c, 64); err != nil && formulaStart(c) {
 				c = "'" + c
 			}
 			out[i] = c
@@ -485,4 +485,10 @@ func gridTable(rows [][]string) (Table, bool) {
 	}
 	t, err := tidyTable(t)
 	return t, err == nil && len(t.Rows) > 0
+}
+
+// formulaStart tells whether a spreadsheet could run the text as a formula, also after blanks or with full-width signs.
+func formulaStart(s string) bool {
+	t := strings.TrimLeft(s, " \t\r\n\u00a0\ufeff\u3000")
+	return t != "" && strings.ContainsRune("=+-@＝＋－＠", []rune(t)[0]) || s != "" && strings.ContainsRune("\t\r", rune(s[0]))
 }
